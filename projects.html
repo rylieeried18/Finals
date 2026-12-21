@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Ryle Costanilla Portfolio</title>
+  <meta name="description" content="Fashion, food and volleyball projects by Ryle Costanilla.">
+  <script>
+    /* Set the theme before the page paints so it doesn't flash */
+    try {
+      var t = localStorage.getItem("theme") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="avatar" src="images/profile.jpg" alt="" width="44" height="44" data-fallback data-initials="RC">
+        <span>Ryle Costanilla</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="jersey" href="index.html"><span class="num">01</span><span class="label">Home</span></a></li>
+          <li><a class="jersey" href="about.html"><span class="num">02</span><span class="label">About</span></a></li>
+          <li><a class="jersey" href="projects.html" aria-current="page"><span class="num">03</span><span class="label">Projects</span></a></li>
+          <li><a class="jersey" href="contact.html"><span class="num">04</span><span class="label">Contact</span></a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <h1><span class="blue-text">Projects</span></h1>
+        <p>Fits, food and the court. A few things I've been up to.</p>
+      </div>
+    </div>
+
+    <div class="container" aria-label="Project list">
+      <article class="project">
+        <div class="project-img">
+          <img src="images/project1.jpg" alt="Ryle in a park wearing a brown checked shirt, black denim shorts, a two-tone cap and retro sneakers" width="500" height="625" data-fallback>
+        </div>
+        <div>
+          <span class="project-no">01</span><br>
+          <span class="tag">Fashion modeling</span>
+          <h2>Park Day Fit</h2>
+          <p>A laid-back campus look styled around earth tones: a cropped checked button-up, baggy black jorts, white crew socks and gum-sole sneakers, topped with a two-tone cap and round frames.</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-img">
+          <img src="images/project2.jpg" alt="A table of hot pots with sliced pork, cabbage and cheese, with rice, dipping sauces and drinks" width="500" height="625" data-fallback>
+        </div>
+        <div>
+          <span class="project-no">02</span><br>
+          <span class="tag">Food critic</span>
+          <h2>Hot Pot Review</h2>
+          <p>Rating a milky hot pot loaded with thin-sliced pork, cabbage and a melty slice of cheese, plus a mountain of rice and a spicy soy-and-chili dip. Verdict: worth the trip, come hungry.</p>
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="project-img">
+          <img src="images/project3.jpg" alt="Ryle in a green number 8 jersey jumping high to spike a volleyball at night training" width="500" height="625" data-fallback>
+        </div>
+        <div>
+          <span class="project-no">03</span><br>
+          <span class="tag">Volleyball</span>
+          <h2>Training Camp</h2>
+          <p>Night sessions at the barangay court, working on approach, timing and that full-swing spike. Wearing number 8 and putting in the reps with the team.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p><small>&copy; 2026 Ryle Lourence Manggay Costanilla &middot; made with 💙 and 🏐</small></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
