@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Ryle Costanilla Portfolio</title>
+  <meta name="description" content="Personal portfolio of Ryle Lourence Costanilla: beach volleyball player, music lover, explorer and stylist from the Philippines.">
+  <script>
+    /* Set the theme before the page paints so it doesn't flash */
+    try {
+      var t = localStorage.getItem("theme") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="avatar" src="images/profile.jpg" alt="" width="44" height="44" data-fallback data-initials="RC">
+        <span>Ryle Costanilla</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="jersey" href="index.html" aria-current="page"><span class="num">01</span><span class="label">Home</span></a></li>
+          <li><a class="jersey" href="about.html"><span class="num">02</span><span class="label">About</span></a></li>
+          <li><a class="jersey" href="projects.html"><span class="num">03</span><span class="label">Projects</span></a></li>
+          <li><a class="jersey" href="contact.html"><span class="num">04</span><span class="label">Contact</span></a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-inner">
+        <div>
+          <span class="eyebrow">🌊 Welcome to my side of the court</span>
+          <h1 id="hero-heading">Hey, I'm Ryle Lourence.</h1>
+          <p class="lead">A beach volley varsity player from the Philippines who lives for good music, new places, and putting a fit together.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="projects.html">See my projects</a>
+            <a class="btn btn-outline" href="about.html">Get to know me</a>
+          </div>
+        </div>
+        <div class="hero-photo-wrap">
+          <img class="hero-photo" src="images/profile.jpg" alt="Ryle with bleached hair and round black glasses, taking a selfie in the sun" width="320" height="320" data-fallback data-initials="Ryle">
+          <span class="hero-ball" aria-hidden="true">🏐</span>
+        </div>
+      </div>
+      <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,40 C240,90 480,0 720,40 C960,80 1200,10 1440,45 L1440,90 L0,90 Z"></path>
+      </svg>
+    </section>
+
+    <section class="container" aria-labelledby="love-heading">
+      <span class="eyebrow">My starting lineup</span>
+      <h2 id="love-heading">Things I <span class="blue-text">love</span></h2>
+      <div class="love-strip">
+        <article class="love-tile">
+          <span class="icon" aria-hidden="true">🏐</span>
+          <h3>Volleyball</h3>
+          <p>Former beach volley varsity. Sand, sun and a good spike, that's my happy place.</p>
+        </article>
+        <article class="love-tile">
+          <span class="icon" aria-hidden="true">🎧</span>
+          <h3>Music</h3>
+          <p>There's always a playlist on, whether I'm training, travelling or just chilling.</p>
+        </article>
+        <article class="love-tile">
+          <span class="icon" aria-hidden="true">🌍</span>
+          <h3>Exploring</h3>
+          <p>I love seeing new places and trying new things. The world's too big to stay put.</p>
+        </article>
+        <article class="love-tile">
+          <span class="icon" aria-hidden="true">🧢</span>
+          <h3>Styling</h3>
+          <p>Caps, layers, sneakers. I love putting outfits together and making them my own.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><small>&copy; 2026 Ryle Lourence Manggay Costanilla &middot; made with 💙 and 🏐</small></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
