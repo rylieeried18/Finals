@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Ryle Costanilla Portfolio</title>
+  <meta name="description" content="Get in touch with Ryle Costanilla.">
+  <script>
+    /* Set the theme before the page paints so it doesn't flash */
+    try {
+      var t = localStorage.getItem("theme") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="avatar" src="images/profile.jpg" alt="" width="44" height="44" data-fallback data-initials="RC">
+        <span>Ryle Costanilla</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="jersey" href="index.html"><span class="num">01</span><span class="label">Home</span></a></li>
+          <li><a class="jersey" href="about.html"><span class="num">02</span><span class="label">About</span></a></li>
+          <li><a class="jersey" href="projects.html"><span class="num">03</span><span class="label">Projects</span></a></li>
+          <li><a class="jersey" href="contact.html" aria-current="page"><span class="num">04</span><span class="label">Contact</span></a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <h1>Pass it <span class="blue-text">my way</span></h1>
+        <p>Collabs, styling, food spots or a game of volley. Send it over.</p>
+      </div>
+    </div>
+
+    <section class="container contact-layout">
+      <div class="card" aria-labelledby="form-heading">
+        <h2 id="form-heading">Send a Message</h2>
+        <form class="contact-form" action="#" method="post">
+          <fieldset>
+            <legend>Your details</legend>
+            <p>
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required>
+            </p>
+            <p>
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required>
+            </p>
+            <p>
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+            </p>
+          </fieldset>
+          <button class="btn btn-primary" type="submit">Serve it 🏐</button>
+          <p class="form-note" role="status"></p>
+        </form>
+      </div>
+
+      <aside class="card contact-side" aria-labelledby="other-heading">
+        <span class="big-ball" aria-hidden="true">🏐</span>
+        <h2 id="other-heading">Other Ways to Reach Me</h2>
+        <p>Want a styling buddy, a food rec or someone to play with? My inbox is open. 💙</p>
+        <address>
+          <!-- TODO: replace with Ryle's real email and social links -->
+          <a href="mailto:costanillaryle@gmail.com">costanillaryle@gmail.com</a><br>
+          <a href="https://www.instagram.com/lilsnoop_rylz/">@lilsnoop_rylz</a>
+        </address>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><small>&copy; 2026 Ryle Lourence Manggay Costanilla &middot; made with 💙 and 🏐</small></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
