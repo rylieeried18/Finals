@@ -1,0 +1,588 @@
+/* ============================================================
+   Ryle Costanilla Portfolio - style.css
+   Theme: ocean / beach-volley blues, with light & dark mode
+   ============================================================ */
+
+/* ----- 1. Colors (light mode is the default) ----- */
+:root {
+  --bg: #f1f7ff;
+  --bg-alt: #e2eefc;
+  --surface: #ffffff;
+  --text: #0b1f3a;
+  --muted: #47607f;
+  --primary: #1565d8;        /* main blue */
+  --primary-dark: #0d47a1;
+  --accent: #29b6f6;         /* sky blue */
+  --sand: #ffd27a;           /* a little beach sand for contrast */
+  --border: #c9dcf3;
+  --shadow: 0 10px 30px rgba(13, 71, 161, 0.12);
+  --radius: 18px;
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --display: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  --bg: #06111f;
+  --bg-alt: #0b1b30;
+  --surface: #10243e;
+  --text: #e6f0ff;
+  --muted: #9db4d3;
+  --primary: #4f9bff;
+  --primary-dark: #2f7ff0;
+  --accent: #4fc3f7;
+  --sand: #ffcf6b;
+  --border: #1f3a5e;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* ----- 2. Basics ----- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+  transition: background 0.3s, color 0.3s;
+}
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--primary); }
+a:hover { color: var(--primary-dark); }
+
+h1, h2, h3 { font-family: var(--display); line-height: 1.2; margin-top: 0; }
+
+h2 { font-size: 1.8rem; }
+
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--primary);
+  color: #fff;
+  padding: 8px 14px;
+  z-index: 100;
+}
+.skip-link:focus { left: 10px; }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* Blue gradient text used for highlighted words */
+.blue-text {
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ----- 3. Header ----- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+}
+
+/* ----- 4. The creative nav: "jersey" buttons -----
+   Each link looks like a little volleyball jersey with a number.
+   When you hover, a volleyball pops up and bounces above it.
+   The current page has the ball resting on top. */
+.nav-list {
+  display: flex;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.jersey {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 78px;
+  padding: 8px 12px 6px;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  /* the cut-out corners make the shape look like a jersey's sleeves */
+  clip-path: polygon(0 18%, 22% 0, 36% 8%, 64% 8%, 78% 0, 100% 18%, 92% 38%, 88% 36%, 88% 100%, 12% 100%, 12% 36%, 8% 38%);
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+
+.jersey .num {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1;
+  padding-top: 6px;
+  color: var(--primary);
+}
+
+.jersey .label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.jersey:hover,
+.jersey:focus-visible {
+  transform: translateY(-3px);
+  background: var(--primary);
+  color: #fff;
+}
+.jersey:hover .num,
+.jersey:focus-visible .num { color: #fff; }
+
+/* Current page: filled blue jersey */
+.jersey[aria-current="page"] {
+  background: linear-gradient(160deg, var(--primary), var(--accent));
+  color: #fff;
+}
+.jersey[aria-current="page"] .num { color: #fff; }
+
+/* The bouncing ball lives on the <li>, outside the clipped jersey */
+.nav-list li { position: relative; }
+
+.nav-list li::before {
+  content: "🏐";
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  font-size: 1rem;
+  transform: translate(-50%, 0) scale(0);
+  transition: transform 0.25s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.nav-list li:hover::before,
+.nav-list li:focus-within::before {
+  transform: translate(-50%, -14px) scale(1);
+  animation: bounce 0.6s ease-in-out infinite alternate;
+}
+
+.nav-list li:has([aria-current="page"])::before {
+  transform: translate(-50%, -12px) scale(0.9);
+}
+
+@keyframes bounce {
+  from { transform: translate(-50%, -6px) scale(1); }
+  to   { transform: translate(-50%, -20px) scale(1); }
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+.theme-toggle:hover { transform: rotate(180deg); }
+
+/* ----- 5. Buttons, chips, cards ----- */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--primary);
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { color: #fff; }
+.btn-outline { background: transparent; color: var(--primary); }
+
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+.chips li {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+section { margin: 70px 0; }
+
+/* ----- 6. Home: hero with a wave underneath ----- */
+.hero {
+  position: relative;
+  background: linear-gradient(160deg, #0d47a1 0%, #1565d8 45%, #29b6f6 100%);
+  color: #fff;
+  padding: 70px 0 130px;
+  margin: 0;
+  overflow: hidden;
+}
+[data-theme="dark"] .hero {
+  background: linear-gradient(160deg, #031024 0%, #0a2c5e 50%, #0f5a99 100%);
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); margin-bottom: 14px; }
+.hero .eyebrow { color: var(--sand); }
+.hero .lead { font-size: 1.15rem; max-width: 34rem; opacity: 0.95; }
+
+.hero .btn-primary { background: #fff; color: #0d47a1; border-color: #fff; }
+.hero .btn-outline { color: #fff; border-color: #fff; }
+.hero .btn-outline:hover { color: #fff; }
+
+/* Photo in a circle, like a ball, with a dashed "orbit" around it */
+.hero-photo-wrap {
+  position: relative;
+  justify-self: center;
+  width: min(320px, 70vw);
+  aspect-ratio: 1;
+}
+.hero-photo-wrap::before {
+  content: "";
+  position: absolute;
+  inset: -16px;
+  border-radius: 50%;
+  border: 3px dashed rgba(255, 255, 255, 0.55);
+  animation: spin 22s linear infinite;
+}
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 30%;
+  border: 6px solid #fff;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+.hero-ball {
+  position: absolute;
+  right: -6px;
+  top: 8px;
+  font-size: 2.6rem;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes float { 50% { transform: translateY(-12px) rotate(20deg); } }
+
+.wave {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 90px;
+}
+.wave path { fill: var(--bg); transition: fill 0.3s; }
+
+/* "Things I love" strip: a sideways scroll of tiles */
+.love-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
+}
+.love-tile {
+  position: relative;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: transform 0.25s;
+}
+.love-tile:hover { transform: translateY(-6px) rotate(-1deg); }
+.love-tile .icon { font-size: 2rem; }
+.love-tile h3 { margin: 10px 0 6px; font-size: 1.15rem; }
+.love-tile p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* ----- 7. Page header used on inner pages ----- */
+.page-head {
+  background: linear-gradient(160deg, var(--bg-alt), var(--bg));
+  padding: 50px 0 30px;
+  border-bottom: 1px solid var(--border);
+}
+.page-head h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 6px; }
+.page-head p { margin: 0; color: var(--muted); }
+
+/* ----- 8. About: a "player card" next to the bio ----- */
+.about-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.player-card {
+  position: relative;
+  border-radius: 22px;
+  padding: 14px;
+  background: linear-gradient(160deg, var(--primary), var(--accent));
+  color: #fff;
+  box-shadow: var(--shadow);
+  transform: rotate(-2deg);
+  transition: transform 0.3s;
+}
+.player-card:hover { transform: rotate(0deg) scale(1.02); }
+
+.player-card img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 14px;
+}
+.player-card .jersey-no {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  background: var(--sand);
+  color: #0b1f3a;
+  font-family: var(--display);
+  font-weight: 800;
+  border-radius: 10px;
+  padding: 4px 10px;
+}
+.player-card h2 { font-size: 1.25rem; margin: 12px 4px 2px; }
+.player-card .pos { margin: 0 4px 10px; font-size: 0.9rem; opacity: 0.9; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+}
+.stats li {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 6px 2px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.stats strong { display: block; font-size: 1.05rem; letter-spacing: 0; text-transform: none; }
+
+.facts { list-style: none; padding: 0; margin: 20px 0 0; }
+.facts li { padding: 8px 0; border-bottom: 1px dashed var(--border); }
+
+/* ----- 9. Projects: alternating zig-zag rows ----- */
+.project {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  margin: 60px 0;
+}
+.project:nth-child(even) .project-img { order: 2; }
+
+.project-img {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  aspect-ratio: 4 / 5;
+  max-height: 520px;
+}
+.project-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+.project:hover .project-img img { transform: scale(1.05); }
+.project:nth-child(3) .project-img img { object-position: center 35%; }
+
+.project-no {
+  font-family: var(--display);
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 2px var(--primary);
+}
+.tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin: 10px 0;
+}
+.project h2 { font-size: 1.9rem; }
+.project p { color: var(--muted); }
+
+/* ----- 10. Contact ----- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 28px;
+}
+
+fieldset { border: none; padding: 0; margin: 0; }
+legend { font-weight: 700; margin-bottom: 8px; color: var(--muted); }
+
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+
+input, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.2s;
+}
+input:focus, textarea:focus { border-color: var(--primary); outline: none; }
+
+.contact-side {
+  background: linear-gradient(160deg, var(--primary), var(--accent));
+  color: #fff;
+  border: none;
+}
+.contact-side a { color: #fff; font-weight: 700; }
+.contact-side .big-ball { font-size: 3rem; display: inline-block; animation: float 3s ease-in-out infinite; }
+
+.form-note { margin-top: 12px; font-weight: 600; color: var(--primary); min-height: 1.5em; }
+
+/* ----- 11. Footer ----- */
+.site-footer {
+  text-align: center;
+  padding: 30px 0 40px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 60px;
+}
+
+/* ----- 12. Image fallback (if a picture is missing) ----- */
+.img-fallback {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, var(--primary), var(--accent));
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.6rem;
+  min-height: 44px;
+}
+
+/* ----- 13. Phones & tablets -----
+   On small screens the jerseys move to a dock at the bottom,
+   so they're easy to reach with a thumb. */
+@media (max-width: 800px) {
+  .hero-inner,
+  .about-layout,
+  .project,
+  .contact-layout { grid-template-columns: 1fr; }
+
+  .hero { padding: 40px 0 110px; text-align: center; }
+  .hero .lead { margin: 0 auto; }
+  .hero .btn-row { justify-content: center; }
+  .hero-photo-wrap { order: -1; width: 220px; }
+
+  .project:nth-child(even) .project-img { order: 0; }
+  .player-card { max-width: 320px; margin: 0 auto; }
+
+  /* backdrop-filter on the header would trap the fixed dock inside it */
+  .site-header { backdrop-filter: none; background: var(--bg); }
+
+  .main-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    padding: 18px 8px 10px;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border);
+  }
+  .nav-list { justify-content: space-around; gap: 4px; }
+  .jersey { min-width: 70px; }
+  body { padding-bottom: 90px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
