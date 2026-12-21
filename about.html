@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About | Ryle Costanilla Portfolio</title>
+  <meta name="description" content="About Ryle Costanilla: background, skills and interests.">
+  <script>
+    /* Set the theme before the page paints so it doesn't flash */
+    try {
+      var t = localStorage.getItem("theme") ||
+        (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="avatar" src="images/profile.jpg" alt="" width="44" height="44" data-fallback data-initials="RC">
+        <span>Ryle Costanilla</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="jersey" href="index.html"><span class="num">01</span><span class="label">Home</span></a></li>
+          <li><a class="jersey" href="about.html" aria-current="page"><span class="num">02</span><span class="label">About</span></a></li>
+          <li><a class="jersey" href="projects.html"><span class="num">03</span><span class="label">Projects</span></a></li>
+          <li><a class="jersey" href="contact.html"><span class="num">04</span><span class="label">Contact</span></a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-head">
+      <div class="container">
+        <h1>About <span class="blue-text">Me</span></h1>
+        <p>The player behind the jersey.</p>
+      </div>
+    </div>
+
+    <section class="container about-layout" aria-labelledby="bio-heading">
+      <figure class="player-card" style="margin:0">
+        <img src="images/profile.jpg" alt="Ryle in round black glasses and a black tee" width="300" height="375" data-fallback data-initials="Ryle">
+        <span class="jersey-no">#RC</span>
+        <h2>Ryle Costanilla</h2>
+        <p class="pos">Beach Volley &middot; Philippines</p>
+        <ul class="stats">
+          <li><strong>19</strong>Age</li>
+          <li><strong>PH</strong>Home</li>
+          <li><strong>💙</strong>Color</li>
+        </ul>
+      </figure>
+
+      <div>
+        <h2 id="bio-heading">Background</h2>
+        <p>Hi! I'm Ryle Lourence Manggay Costanilla. I grew up in the Philippines, where I fell in love with volleyball and ended up playing on the beach volley varsity team.</p>
+        <p>Off the court, you'll usually find me with my headphones on, planning my next adventure, or putting together an outfit. I love exploring the world and experiencing new things, and I think how you dress is one of the best ways to show who you are.</p>
+        <ul class="facts">
+          <li><strong>Age:</strong> 19</li>
+          <li><strong>From:</strong> The Philippines</li>
+          <li><strong>Sport:</strong> Beach volleyball (varsity)</li>
+          <li><strong>Favorite color:</strong> Blue, all day 💙</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="container" aria-labelledby="skills-heading">
+      <h2 id="skills-heading">What I <span class="blue-text">Bring</span></h2>
+      <ul class="chips">
+        <li>Beach Volleyball</li>
+        <li>Teamwork</li>
+        <li>Discipline &amp; Training</li>
+        <li>Fashion Styling</li>
+        <li>Food Reviews</li>
+        <li>Travel &amp; Exploring</li>
+      </ul>
+    </section>
+
+    <section class="container" aria-labelledby="interests-heading">
+      <h2 id="interests-heading">Interests</h2>
+      <div class="love-strip">
+        <article class="love-tile">
+          <span class="icon" aria-hidden="true">🏖️</span>
+          <h3>Volley</h3>
+          <p>On sand or on court, give me a ball and a net and I'm good.</p>
+        </article>
+        <article class="love-tile">
+          <span class="icon" aria-hidden="true">🎶</span>
+          <h3>Music</h3>
+          <p>Every mood has a song, and I probably have it on a playlist.</p>
+        </article>
+        <article class="love-tile">
+          <span class="icon" aria-hidden="true">✈️</span>
+          <h3>Travel</h3>
+          <p>New cities, new food, new people. I want to experience it all.</p>
+        </article>
+        <article class="love-tile">
+          <span class="icon" aria-hidden="true">👟</span>
+          <h3>Fashion</h3>
+          <p>Thrifted shirts, a good cap and clean sneakers. Styling is my art.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><small>&copy; 2026 Ryle Lourence Manggay Costanilla &middot; made with 💙 and 🏐</small></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
